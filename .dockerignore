@@ -1,0 +1,88 @@
+# Docker ignores
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Cache
+.cache/
+*.cache
+
+# Logs
+logs/
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Documentation builds
+docs/_build/
+
+# Docker files (don't copy ourselves)
+Dockerfile
+Dockerfile.api
+.dockerignore
+docker-compose*.yml
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Development tools
+.mypy_cache/
+.ruff_cache/
+.flycheck/
+
+# Coverage reports
+htmlcov/
+.tox/
+.coverage
+*.coverage
+
+# Raw data
+data/
+examples/
+
+# Temporary files
+*.tmp
+*.temp

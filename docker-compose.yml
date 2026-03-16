@@ -1,0 +1,55 @@
+# Git Mutation Scanner - Docker Compose Configuration
+
+version: '3.8'
+
+services:
+  git-mutation-scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: git-mutation-scanner
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your Git repositories here
+      - ~/.git-mutation-scanner/data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - git-mutation-network
+
+  # Optional: API-only service (FastAPI)
+  git-mutation-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: git-mutation-api
+    ports:
+      - "8001:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - git-mutation-network
+
+networks:
+  git-mutation-network:
+    driver: bridge
+
+volumes:
+  git-mutation-data:

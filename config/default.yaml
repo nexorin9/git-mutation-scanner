@@ -1,0 +1,81 @@
+# Git Mutation Scanner - Default Configuration
+# This file contains all configurable options for the mutation scanner.
+
+# Repository scanning settings
+repository:
+  # Maximum depth for analysis (None for unlimited)
+  max_depth: null
+  # Whether to analyze all commits (overrides max_depth)
+  full_analysis: false
+  # Date range filter (ISO format)
+  start_date: null
+  end_date: null
+
+# Hotspot detection settings
+hotspot:
+  # Minimum churn score to consider a file a hotspot
+  min_churn_threshold: 2.0
+  # Minimum number of changes to consider for hotspot
+  min_changes: 3
+  # Entropy threshold for hotspot detection
+  entropy_threshold: 0.5
+  # Mutation rate threshold
+  mutation_threshold: 0.4
+
+  # Weight configuration for churn score calculation
+  weights:
+    entropy: 0.3        # Weight for time entropy
+    mutation: 0.3       # Weight for mutation frequency
+    recent: 0.2         # Weight for recent activity
+    author_entropy: 0.2 # Weight for author distribution
+
+  # Time decay configuration
+  time_decay:
+    half_life_days: 30  # Half-life for exponential decay
+
+# Analysis settings
+analysis:
+  # Whether to include author information
+  include_authors: true
+  # Whether to calculate mutation signatures
+  calculate_mutations: true
+  # Whether to calculate entropy metrics
+  calculate_entropy: true
+
+# Output settings
+output:
+  # Default output format (text, json, html)
+  format: "text"
+  # Whether to include verbose information
+  verbose: false
+  # Output directory for reports
+  output_dir: null
+
+# Visualization settings
+visualization:
+  # Whether to generate visualizations
+  enabled: true
+  # Default figure format (png, svg)
+  format: "png"
+  # Figure size (width, height in inches)
+  figure_size:
+    width: 10
+    height: 6
+
+# Statistics settings
+statistics:
+  # Whether to perform significance testing
+  perform_significance_test: true
+  # Significance level for tests
+  alpha: 0.05
+  # Whether to apply Bonferroni correction
+  bonferroni_correction: true
+
+# Cache settings
+cache:
+  # Whether to enable caching
+  enabled: true
+  # Cache directory
+  cache_dir: ".cache"
+  # Cache duration in days
+  duration_days: 7
